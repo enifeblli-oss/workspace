@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="홍길동 - 철의 유령 | 한국 웰터급 챔피언 MMA 파이터 프로필">
+  <title>홍길동 | The Iron Ghost - MMA Fighter</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fighter: {
+              bg: '#f4d435',
+              accent1: '#e91e63',
+              accent2: '#1e40af',
+              accent3: '#00bcd4',
+              text: '#1a1a1a',
+              textLight: '#ffffff',
+              muted: '#666666',
+              card: 'rgba(255, 255, 255, 0.95)',
+              border: 'rgba(0, 0, 0, 0.1)'
+            }
+          },
+          fontFamily: {
+            korean: ['"Black Han Sans"', 'sans-serif'],
+            fighter: ['Oswald', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f4d435 0%, #ffeb3b 25%, #ffd700 50%, #ffc107 75%, #ffb300 100%);
+      color: #1a1a1a;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(45deg, rgba(233, 30, 99, 0.15) 0%, transparent 50%),
+        linear-gradient(-45deg, rgba(30, 64, 175, 0.15) 0%, transparent 50%),
+        linear-gradient(90deg, rgba(0, 188, 212, 0.1) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Scanline Overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Glitch Effect */
+    @keyframes glitch-before {
+      0% {
+        clip-path: inset(40% 0 61% 0);
+        transform: translate(0);
+      }
+      20% {
+        clip-path: inset(92% 0 1% 0);
+        transform: translate(-2px, 2px);
+      }
+      40% {
+        clip-path: inset(43% 0 1% 0);
+        transform: translate(-2px, -2px);
+      }
+      60% {
+        clip-path: inset(25% 0 58% 0);
+        transform: translate(2px, 2px);
+      }
+      80% {
+        clip-path: inset(54% 0 7% 0);
+        transform: translate(2px, -2px);
+      }
+      100% {
+        clip-path: inset(58% 0 43% 0);
+        transform: translate(0);
+      }
+    }
+
+    @keyframes glitch-after {
+      0% {
+        clip-path: inset(10% 0 85% 0);
+        transform: translate(0);
+      }
+      20% {
+        clip-path: inset(5% 0 58% 0);
+        transform: translate(2px, -2px);
+      }
+      40% {
+        clip-path: inset(77% 0 15% 0);
+        transform: translate(-2px, 2px);
+      }
+      60% {
+        clip-path: inset(40% 0 4% 0);
+        transform: translate(-2px, -2px);
+      }
+      80% {
+        clip-path: inset(69% 0 15% 0);
+        transform: translate(2px, 2px);
+      }
+      100% {
+        clip-path: inset(45% 0 58% 0);
+        transform: translate(0);
+      }
+    }
+
+    .glitch-text {
+      position: relative;
+      display: inline-block;
+      color: #ffffff;
+      text-shadow: 3px 3px 0px #1e40af, 6px 6px 0px #e91e63;
+    }
+
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .glitch-text::before {
+      animation: glitch-before 3s infinite;
+      color: #00bcd4;
+      z-index: -1;
+      text-shadow: 2px 2px 0px #1e40af;
+    }
+
+    .glitch-text::after {
+      animation: glitch-after 3s infinite;
+      color: #e91e63;
+      z-index: -2;
+      text-shadow: -2px -2px 0px #ffd700;
+    }
+
+    /* Pulse Glow */
+    @keyframes pulseRed {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.6);
+      }
+      50% {
+        box-shadow: 0 0 0 20px rgba(233, 30, 99, 0);
+      }
+    }
+
+    .pulse-red {
+      animation: pulseRed 2.5s infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger Children */
+    .stagger-children > * {
+      animation: staggerIn 0.6s ease-out forwards;
+    }
+
+    .stagger-children > :nth-child(1) { animation-delay: 0s; }
+    .stagger-children > :nth-child(2) { animation-delay: 0.1s; }
+    .stagger-children > :nth-child(3) { animation-delay: 0.2s; }
+    .stagger-children > :nth-child(4) { animation-delay: 0.3s; }
+    .stagger-children > :nth-child(5) { animation-delay: 0.4s; }
+    .stagger-children > :nth-child(6) { animation-delay: 0.5s; }
+
+    @keyframes staggerIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Fighter Frame */
+    .fighter-frame {
+      position: relative;
+    }
+
+    .fighter-frame::before,
+    .fighter-frame::after {
+      content: '';
+      position: absolute;
+      border: 3px solid #e91e63;
+    }
+
+    .fighter-frame::before {
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .fighter-frame::after {
+      bottom: 0;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      border-left: none;
+      border-top: none;
+    }
+
+    /* Section Label */
+    .section-label {
+      position: relative;
+      display: inline-block;
+      font-family: '"Black Han Sans"', sans-serif;
+      font-size: 1.25rem;
+      color: #e91e63;
+      letter-spacing: 3px;
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      font-weight: bold;
+      background: linear-gradient(90deg, #e91e63 0%, #1e40af 50%, #00bcd4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-label::before {
+      content: '';
+    }
+
+    /* Fight Record Row Colors */
+    .fight-row-win {
+      border-left: 4px solid #e91e63;
+    }
+
+    .fight-row-loss {
+      border-left: 4px solid #1e40af;
+    }
+
+    .fight-row-draw {
+      border-left: 4px solid #ffd700;
+    }
+
+    /* Hero Entrance Animation */
+    @keyframes heroFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-entrance {
+      animation: heroFadeIn 0.8s ease-out forwards;
+    }
+
+    .hero-entrance:nth-child(1) { animation-delay: 0.2s; }
+    .hero-entrance:nth-child(2) { animation-delay: 0.4s; }
+    .hero-entrance:nth-child(3) { animation-delay: 0.6s; }
+
+    /* Counter Animation */
+    .counter-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Skill Bar Animation */
+    .skill-bar {
+      width: 0;
+      transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Navigation Active Link */
+    nav a.active {
+      color: #e91e63;
+      border-bottom: 2px solid #e91e63;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      transition: max-height 0.3s ease-out;
+    }
+
+    .mobile-menu.hidden {
+      max-height: 0;
+      overflow: hidden;
+    }
+
+    .mobile-menu.visible {
+      max-height: 500px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur border-b border-black/10 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <span class="text-3xl font-korean text-[#e91e63] font-bold">홍</span>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex gap-8">
+        <a href="#hero" class="nav-link text-sm uppercase tracking-wider text-gray-700 hover:text-[#e91e63] transition">Hero</a>
+        <a href="#about" class="nav-link text-sm uppercase tracking-wider text-gray-700 hover:text-[#e91e63] transition">About</a>
+        <a href="#skills" class="nav-link text-sm uppercase tracking-wider text-gray-700 hover:text-[#e91e63] transition">Skills</a>
+        <a href="#record" class="nav-link text-sm uppercase tracking-wider text-gray-700 hover:text-[#e91e63] transition">Record</a>
+        <a href="#contact" class="nav-link text-sm uppercase tracking-wider text-gray-700 hover:text-[#e91e63] transition">Contact</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden flex flex-col gap-1.5 cursor-pointer">
+        <span class="w-6 h-0.5 bg-[#e91e63] block"></span>
+        <span class="w-6 h-0.5 bg-[#e91e63] block"></span>
+        <span class="w-6 h-0.5 bg-[#e91e63] block"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu hidden md:hidden bg-white/90 border-t border-black/10">
+      <div class="px-4 py-4 space-y-4">
+        <a href="#hero" class="block text-sm uppercase tracking-wider text-gray-700 hover:text-[#e91e63] transition">Hero</a>
+        <a href="#about" class="block text-sm uppercase tracking-wider text-gray-700 hover:text-[#e91e63] transition">About</a>
+        <a href="#skills" class="block text-sm uppercase tracking-wider text-gray-700 hover:text-[#e91e63] transition">Skills</a>
+        <a href="#record" class="block text-sm uppercase tracking-wider text-gray-700 hover:text-[#e91e63] transition">Record</a>
+        <a href="#contact" class="block text-sm uppercase tracking-wider text-gray-700 hover:text-[#e91e63] transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden pt-16">
+    <!-- Background with geometric shapes -->
+    <div class="absolute inset-0 bg-[#f4d435]"></div>
+
+    <!-- Large diagonal pink/magenta shapes -->
+    <div class="absolute top-0 left-0 w-96 h-96 bg-[#e91e63] skew-y-12 opacity-90" style="transform: skewY(10deg) rotate(-15deg);"></div>
+    <div class="absolute bottom-0 right-0 w-full h-80 bg-[#1e40af] opacity-90" style="clip-path: polygon(100% 0%, 100% 100%, 70% 100%, 40% 0%);"></div>
+    <div class="absolute top-20 right-10 w-96 h-96 bg-[#e91e63] opacity-70" style="clip-path: polygon(0% 20%, 100% 0%, 100% 80%, 0% 100%); transform: rotate(20deg);"></div>
+
+    <!-- Lightning bolt shapes -->
+    <div class="absolute top-32 left-20 bg-[#1e40af]" style="width: 40px; height: 200px; clip-path: polygon(20% 0%, 80% 0%, 60% 40%, 100% 40%, 30% 100%, 40% 60%, 0% 60%); opacity: 0.8;"></div>
+    <div class="absolute top-1/4 right-32 bg-[#e91e63]" style="width: 50px; height: 250px; clip-path: polygon(20% 0%, 80% 0%, 60% 40%, 100% 40%, 30% 100%, 40% 60%, 0% 60%); opacity: 0.85; transform: scaleX(-1);"></div>
+
+    <!-- Additional accent shapes -->
+    <div class="absolute bottom-40 left-32 w-32 h-32 bg-[#00bcd4] opacity-20" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 text-center px-4">
+      <div class="hero-entrance">
+        <h1 class="text-6xl md:text-9xl font-fighter font-black mb-4 text-white drop-shadow-2xl tracking-tighter" style="text-shadow: 3px 3px 0px #1e40af, 6px 6px 0px #e91e63;">
+          <span class="glitch-text" data-text="THE IRON GHOST">THE IRON GHOST</span>
+        </h1>
+      </div>
+
+      <div class="hero-entrance">
+        <p class="text-xl md:text-3xl font-korean font-bold text-white drop-shadow-lg" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">철의 유령</p>
+      </div>
+
+      <div class="hero-entrance flex justify-center gap-6 mb-12 text-center md:flex-row flex-col">
+        <div class="bg-black/70 backdrop-blur px-6 py-4 rounded border-2 border-[#e91e63]">
+          <p class="text-4xl font-fighter text-[#e91e63] counter-number font-black" data-count="23">0</p>
+          <p class="text-xs uppercase tracking-widest text-white">Wins</p>
+        </div>
+        <div class="bg-black/70 backdrop-blur px-6 py-4 rounded border-2 border-[#1e40af]">
+          <p class="text-4xl font-fighter text-[#1e40af] counter-number font-black" data-count="4">0</p>
+          <p class="text-xs uppercase tracking-widest text-white">Losses</p>
+        </div>
+        <div class="bg-black/70 backdrop-blur px-6 py-4 rounded border-2 border-[#ffd700]">
+          <p class="text-4xl font-fighter text-[#ffd700] counter-number font-black" data-count="1">0</p>
+          <p class="text-xs uppercase tracking-widest text-white">Draws</p>
+        </div>
+      </div>
+
+      <div class="hero-entrance">
+        <div class="inline-block border-3 border-white px-8 py-3 hover:bg-white hover:text-[#e91e63] transition cursor-pointer bg-[#e91e63]/80 backdrop-blur">
+          <a href="#about" class="text-sm uppercase tracking-widest font-fighter font-black text-white">Scroll</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 px-4 bg-gradient-to-br from-white via-[#f9f9f9] to-blue-50 relative overflow-hidden">
+    <!-- Decorative Shapes -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-[#e91e63] rounded-full opacity-10 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-[#1e40af] rounded-full opacity-10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="section-label">나의 이야기</div>
+
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <!-- Photo Frame -->
+        <div class="reveal-on-scroll">
+          <div class="fighter-frame relative w-full max-w-sm mx-auto h-96 bg-gradient-to-br from-[#f4d435] to-[#ffd700] border-4 border-[#1a1a1a] flex items-center justify-center shadow-2xl">
+            <div class="text-center">
+              <div class="text-6xl mb-4">🥋</div>
+              <p class="text-[#1a1a1a] font-fighter font-bold">HONG GILDONG</p>
+              <p class="text-sm text-[#e91e63] mt-2 font-bold">The Iron Ghost</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="reveal-on-scroll space-y-8">
+          <div class="border-l-4 border-[#e91e63] pl-6 bg-white/60 backdrop-blur p-4 rounded">
+            <p class="text-[#e91e63] font-korean font-bold text-lg">2005</p>
+            <p class="text-[#1a1a1a] mt-2">MMA 입문, 아마추어 대회 첫 출전</p>
+          </div>
+
+          <div class="border-l-4 border-[#00bcd4] pl-6 bg-white/60 backdrop-blur p-4 rounded">
+            <p class="text-[#1e40af] font-korean font-bold text-lg">2010</p>
+            <p class="text-[#1a1a1a] mt-2">프로 데뷔, 8승 무패로 신성으로 주목</p>
+          </div>
+
+          <div class="border-l-4 border-[#e91e63] pl-6 bg-white/60 backdrop-blur p-4 rounded">
+            <p class="text-[#e91e63] font-korean font-bold text-lg">2018</p>
+            <p class="text-[#1a1a1a] mt-2">한국 웰터급 챔피언 등극</p>
+          </div>
+
+          <div class="border-l-4 border-[#1e40af] pl-6 bg-white/60 backdrop-blur p-4 rounded">
+            <p class="text-[#1e40af] font-korean font-bold text-lg">2024</p>
+            <p class="text-[#1a1a1a] mt-2">국제 무대 활약, 23W-4L-1D 기록</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 px-4 bg-gradient-to-br from-pink-50 via-white to-blue-50 relative overflow-hidden">
+    <!-- Decorative Shapes -->
+    <div class="absolute top-0 left-0 w-80 h-80 bg-[#e91e63] rounded-full opacity-10 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-[#1e40af] rounded-full opacity-10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="section-label">전투 스킬</div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
+        <!-- Striking -->
+        <div class="reveal-on-scroll bg-white border-2 border-[#e91e63] p-6 hover:border-[#e91e63] hover:shadow-xl transition rounded-lg">
+          <h3 class="font-korean text-lg font-bold text-[#e91e63] mb-4">스트라이킹</h3>
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-gray-700">정확도</span>
+              <span class="text-[#e91e63] font-bold">92%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2 border border-gray-300">
+              <div class="skill-bar h-full bg-gradient-to-r from-[#e91e63] to-[#ff6b9d] rounded-full" data-width="92%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wrestling -->
+        <div class="reveal-on-scroll bg-white border-2 border-[#1e40af] p-6 hover:border-[#1e40af] hover:shadow-xl transition rounded-lg">
+          <h3 class="font-korean text-lg font-bold text-[#1e40af] mb-4">레슬링</h3>
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-gray-700">통제력</span>
+              <span class="text-[#1e40af] font-bold">88%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2 border border-gray-300">
+              <div class="skill-bar h-full bg-gradient-to-r from-[#1e40af] to-[#3f51b5] rounded-full" data-width="88%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BJJ -->
+        <div class="reveal-on-scroll bg-white border-2 border-[#00bcd4] p-6 hover:border-[#00bcd4] hover:shadow-xl transition rounded-lg">
+          <h3 class="font-korean text-lg font-bold text-[#00bcd4] mb-4">주짓수</h3>
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-gray-700">기술</span>
+              <span class="text-[#00bcd4] font-bold">85%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2 border border-gray-300">
+              <div class="skill-bar h-full bg-gradient-to-r from-[#00bcd4] to-[#26c6da] rounded-full" data-width="85%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cardio -->
+        <div class="reveal-on-scroll bg-white border-2 border-[#ffd700] p-6 hover:border-[#ffd700] hover:shadow-xl transition rounded-lg">
+          <h3 class="font-korean text-lg font-bold text-[#f4a460] mb-4">체력</h3>
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-gray-700">지구력</span>
+              <span class="text-[#ffd700] font-bold">95%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2 border border-gray-300">
+              <div class="skill-bar h-full bg-gradient-to-r from-[#ffd700] to-[#ffed4e] rounded-full" data-width="95%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mental -->
+        <div class="reveal-on-scroll bg-white border-2 border-[#e91e63] p-6 hover:border-[#e91e63] hover:shadow-xl transition rounded-lg">
+          <h3 class="font-korean text-lg font-bold text-[#e91e63] mb-4">정신력</h3>
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-gray-700">의지</span>
+              <span class="text-[#e91e63] font-bold">98%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2 border border-gray-300">
+              <div class="skill-bar h-full bg-gradient-to-r from-[#e91e63] to-[#ff1493] rounded-full" data-width="98%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footwork -->
+        <div class="reveal-on-scroll bg-white border-2 border-[#1e40af] p-6 hover:border-[#1e40af] hover:shadow-xl transition rounded-lg">
+          <h3 class="font-korean text-lg font-bold text-[#1e40af] mb-4">풋워크</h3>
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-gray-700">민첩성</span>
+              <span class="text-[#1e40af] font-bold">90%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2 border border-gray-300">
+              <div class="skill-bar h-full bg-gradient-to-r from-[#1e40af] to-[#5c6bc0] rounded-full" data-width="90%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Record Section -->
+  <section id="record" class="py-20 px-4 bg-gradient-to-br from-blue-50 via-white to-yellow-50 relative overflow-hidden">
+    <!-- Decorative Shapes -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-[#e91e63] rounded-full opacity-10 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-[#1e40af] rounded-full opacity-10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="section-label">전적 기록</div>
+
+      <!-- Stats Cards -->
+      <div class="grid md:grid-cols-4 gap-4 mb-12">
+        <div class="reveal-on-scroll bg-gradient-to-br from-[#e91e63] to-[#ff6b9d] border-0 p-6 text-center pulse-red rounded-lg text-white shadow-lg">
+          <p class="text-4xl font-fighter counter-number mb-2" data-count="23">0</p>
+          <p class="text-sm uppercase tracking-wider">Total Wins</p>
+        </div>
+        <div class="reveal-on-scroll bg-gradient-to-br from-[#ff6b6b] to-[#ff8c8c] border-0 p-6 text-center rounded-lg text-white shadow-lg">
+          <p class="text-4xl font-fighter counter-number mb-2" data-count="14">0</p>
+          <p class="text-sm uppercase tracking-wider">Knockouts</p>
+        </div>
+        <div class="reveal-on-scroll bg-gradient-to-br from-[#00bcd4] to-[#26c6da] border-0 p-6 text-center rounded-lg text-white shadow-lg">
+          <p class="text-4xl font-fighter counter-number mb-2" data-count="6">0</p>
+          <p class="text-sm uppercase tracking-wider">Submissions</p>
+        </div>
+        <div class="reveal-on-scroll bg-gradient-to-br from-[#ffd700] to-[#ffed4e] border-0 p-6 text-center rounded-lg text-gray-900 shadow-lg">
+          <p class="text-4xl font-fighter counter-number mb-2" data-count="3">0</p>
+          <p class="text-sm uppercase tracking-wider font-bold">Decisions</p>
+        </div>
+      </div>
+
+      <!-- Fight Record Table -->
+      <div class="reveal-on-scroll overflow-x-auto bg-white border-2 border-gray-300 rounded-lg shadow-lg">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b-2 border-gray-300 bg-gradient-to-r from-pink-50 to-blue-50">
+              <th class="px-4 py-3 text-left text-gray-900 font-korean font-bold">Result</th>
+              <th class="px-4 py-3 text-left text-gray-900 font-korean font-bold hidden sm:table-cell">Opponent</th>
+              <th class="px-4 py-3 text-left text-gray-900 font-korean font-bold hidden md:table-cell">Method</th>
+              <th class="px-4 py-3 text-left text-gray-900 font-korean font-bold hidden lg:table-cell">Time</th>
+              <th class="px-4 py-3 text-left text-gray-900 font-korean font-bold hidden sm:table-cell">Event</th>
+              <th class="px-4 py-3 text-left text-gray-900 font-korean font-bold">Date</th>
+            </tr>
+          </thead>
+          <tbody id="fightTableBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-4 bg-gradient-to-br from-pink-100 via-white to-blue-100 relative overflow-hidden">
+    <!-- Decorative Shapes -->
+    <div class="absolute top-0 left-0 w-96 h-96 bg-[#1e40af] rounded-full opacity-10 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-80 h-80 bg-[#e91e63] rounded-full opacity-10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="section-label">연락처</div>
+
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <!-- Email Card -->
+        <a href="mailto:honggildong@fighter.kr" class="reveal-on-scroll bg-white border-2 border-[#e91e63] p-8 hover:border-[#e91e63] hover:shadow-2xl transition group rounded-lg">
+          <div class="text-4xl mb-4">✉️</div>
+          <h3 class="text-lg font-korean font-bold text-[#e91e63] mb-2">이메일</h3>
+          <p class="text-gray-700 group-hover:text-[#e91e63] transition">honggildong@fighter.kr</p>
+        </a>
+
+        <!-- GitHub Card -->
+        <a href="https://github.com/honggildong" target="_blank" class="reveal-on-scroll bg-white border-2 border-[#1e40af] p-8 hover:border-[#1e40af] hover:shadow-2xl transition group rounded-lg">
+          <div class="text-4xl mb-4">🔗</div>
+          <h3 class="text-lg font-korean font-bold text-[#1e40af] mb-2">GitHub</h3>
+          <p class="text-gray-700 group-hover:text-[#1e40af] transition">github.com/honggildong</p>
+        </a>
+      </div>
+
+      <!-- Quote Block -->
+      <div class="reveal-on-scroll bg-gradient-to-r from-[#e91e63] to-[#1e40af] border-0 p-8 max-w-2xl mx-auto rounded-lg text-white shadow-xl">
+        <blockquote class="text-2xl font-korean italic">
+          "바닥을 친 사람만이 진짜 높이를 안다"
+        </blockquote>
+        <p class="text-right mt-4 opacity-90">— Hong Gildong</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-gray-900 to-black border-t-4 border-[#e91e63] py-6 px-4 text-center text-white text-sm">
+    <p>&copy; 2024 Hong Gildong | The Iron Ghost | MMA Fighter</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Fight Record Data
+    const fightRecord = [
+      { result: 'WIN',  opponent: '김철수 (19-3)',      method: 'TKO (펀치)',           round: 'R2 · 3:47', event: 'Road FC 67',       date: '2024.11' },
+      { result: 'WIN',  opponent: '박민준 (22-5)',      method: 'KO (하이킥)',           round: 'R1 · 2:15', event: 'Pancrase 340',     date: '2024.07' },
+      { result: 'LOSS', opponent: '야마모토 류 (31-8)', method: '판정 (0-3)',            round: 'R5',         event: 'ONE Championship', date: '2024.02' },
+      { result: 'WIN',  opponent: '이성호 (15-2)',      method: '서브미션 (암바)',        round: 'R3 · 1:22', event: 'Road FC 61',       date: '2023.09' },
+      { result: 'WIN',  opponent: '최강수 (17-4)',      method: 'TKO (파운딩)',          round: 'R2 · 4:58', event: 'Bellator Asia',    date: '2023.05' },
+      { result: 'WIN',  opponent: '왕웨이 (20-6)',      method: 'KO (레프트 훅)',        round: 'R1 · 0:58', event: 'Road FC 57',       date: '2022.12' },
+      { result: 'DRAW', opponent: '정도현 (18-3)',      method: '판정 (1-1-1)',          round: 'R5',         event: 'KCMMA 12',         date: '2022.07' },
+      { result: 'LOSS', opponent: '아부바카르 (29-5)',  method: 'TKO (무릎)',            round: 'R3 · 2:01', event: 'Road FC 51',       date: '2021.11' },
+      { result: 'WIN',  opponent: '손민혁 (12-1)',      method: '서브미션 (트라이앵글)', round: 'R2 · 4:33', event: 'Road FC 48',       date: '2021.05' },
+      { result: 'WIN',  opponent: '류기태 (10-3)',      method: '판정 (3-0)',            round: 'R3',         event: 'KCMMA 9',          date: '2020.10' },
+    ];
+
+    // Particle System
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 2;
+        this.vy = -Math.random() * 2 - 1;
+        this.life = 1;
+        this.fadeRate = Math.random() * 0.02 + 0.01;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.life -= this.fadeRate;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.life;
+        const colors = ['#e91e63', '#1e40af', '#ffd700', '#00bcd4', '#ff6b9d', '#ffed4e'];
+        ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = 15;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < 60; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+
+        if (particles[i].life <= 0) {
+          particles.splice(i, 1);
+          particles.push(new Particle());
+        }
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    initParticles();
+    animateParticles();
+
+    // Counter Animation
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+          const target = entry.target;
+          const finalCount = parseInt(target.dataset.count);
+          const duration = 2000;
+          const startTime = Date.now();
+
+          const count = () => {
+            const elapsed = Date.now() - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            const current = Math.floor(finalCount * easeOut);
+            target.textContent = current;
+
+            if (progress < 1) {
+              requestAnimationFrame(count);
+            } else {
+              target.textContent = finalCount;
+              target.classList.add('counted');
+            }
+          };
+
+          count();
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.counter-number').forEach(el => {
+      counterObserver.observe(el);
+    });
+
+    // Scroll Reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Skill Bar Animation
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.width = entry.target.dataset.width;
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.skill-bar').forEach(bar => {
+      skillObserver.observe(bar);
+    });
+
+    // Render Fight Table
+    const tbody = document.getElementById('fightTableBody');
+    fightRecord.forEach(fight => {
+      const tr = document.createElement('tr');
+      const rowClass = fight.result === 'WIN' ? 'fight-row-win' :
+                       fight.result === 'LOSS' ? 'fight-row-loss' :
+                       'fight-row-draw';
+      tr.className = `border-b border-gray-300 hover:bg-gray-100 transition ${rowClass}`;
+
+      const resultColor = fight.result === 'WIN' ? '#e91e63' :
+                         fight.result === 'LOSS' ? '#1e40af' :
+                         '#ffd700';
+
+      tr.innerHTML = `
+        <td class="px-4 py-3 font-fighter font-bold" style="color: ${resultColor}">${fight.result}</td>
+        <td class="px-4 py-3 text-gray-700 hidden sm:table-cell">${fight.opponent}</td>
+        <td class="px-4 py-3 text-gray-700 hidden md:table-cell">${fight.method}</td>
+        <td class="px-4 py-3 text-gray-700 hidden lg:table-cell">${fight.round}</td>
+        <td class="px-4 py-3 text-gray-700 hidden sm:table-cell text-xs">${fight.event}</td>
+        <td class="px-4 py-3 text-gray-700 text-xs">${fight.date}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.remove('hidden', 'max-h-0');
+        mobileMenu.classList.add('visible');
+      } else {
+        mobileMenu.classList.remove('visible');
+        mobileMenu.classList.add('hidden', 'max-h-0');
+      }
+    });
+
+    // Close menu when link clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('visible');
+        mobileMenu.classList.add('hidden', 'max-h-0');
+      });
+    });
+
+    // Navigation Active Link
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (scrollY >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Set active link on page load
+    window.dispatchEvent(new Event('scroll'));
+  </script>
+</body>
+</html>
